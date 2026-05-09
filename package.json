@@ -1,0 +1,27 @@
+{
+  "name": "star-logistics-game",
+  "version": "1.0.0",
+  "description": "星际物流模拟网页小游戏",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "jest --runInBand"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "sql.js": "^1.10.3"
+  },
+  "keywords": [
+    "game",
+    "logistics",
+    "simulation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^30.4.2",
+    "supertest": "^7.2.2"
+  }
+}

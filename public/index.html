@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星际物流模拟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>🚀 星际物流模拟</h1>
+      <div class="header-controls">
+        <button id="resetBtn" class="btn btn-danger">重置游戏</button>
+      </div>
+    </header>
+    
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="game">🎮 游戏</button>
+      <button class="tab-btn" data-tab="alliance">👥 联盟</button>
+      <button class="tab-btn" data-tab="editor">🗺️ 地图编辑器</button>
+      <button class="tab-btn" data-tab="maps">🌌 挑战地图</button>
+    </div>
+    
+    <div class="main-content">
+      <div class="tab-content active" id="game-tab">
+        <aside class="sidebar left-sidebar">
+          <div class="panel">
+            <h3>📊 资源面板</h3>
+            <div id="resourcesPanel"></div>
+          </div>
+          
+          <div class="panel">
+            <h3>🔬 科技升级</h3>
+            <div id="techPanel"></div>
+          </div>
+        </aside>
+        
+        <main class="game-area">
+          <canvas id="gameCanvas"></canvas>
+          <div id="routeModal" class="modal hidden">
+            <div class="modal-content">
+              <h3>创建航线</h3>
+              <div class="form-group">
+                <label>出发星球:</label>
+                <select id="fromPlanet"></select>
+              </div>
+              <div class="form-group">
+                <label>目标星球:</label>
+                <select id="toPlanet"></select>
+              </div>
+              <div class="form-group">
+                <label>运输资源:</label>
+                <select id="resourceType">
+                  <option value="metal">金属</option>
+                  <option value="crystal">水晶</option>
+                  <option value="energy">能源</option>
+                </select>
+              </div>
+              <div class="modal-actions">
+                <button id="createRouteBtn" class="btn btn-primary">创建</button>
+                <button id="cancelRouteBtn" class="btn">取消</button>
+              </div>
+            </div>
+          </div>
+        </main>
+        
+        <aside class="sidebar right-sidebar">
+          <div class="panel">
+            <h3>📢 随机事件</h3>
+            <div id="eventsPanel"></div>
+          </div>
+          
+          <div class="panel">
+            <h3>📍 航线列表</h3>
+            <div id="routesPanel"></div>
+          </div>
+          
+          <div class="panel">
+            <h3>🚢 飞船状态</h3>
+            <div id="shipsPanel"></div>
+          </div>
+        </aside>
+      </div>
+      
+      <div class="tab-content" id="alliance-tab">
+        <div class="alliance-container">
+          <div class="panel create-alliance-panel">
+            <h3>🛡️ 创建联盟</h3>
+            <div class="form-group">
+              <label>联盟名称:</label>
+              <input type="text" id="allianceName" placeholder="输入联盟名称">
+            </div>
+            <button id="createAllianceBtn" class="btn btn-primary">创建联盟</button>
+          </div>
+          
+          <div class="panel">
+            <h3>👥 现有联盟</h3>
+            <div id="alliancesPanel"></div>
+          </div>
+          
+          <div class="panel" id="myAlliancePanel" style="display: none;">
+            <h3>🏛️ 我的联盟</h3>
+            <div id="myAllianceInfo"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="editor-tab">
+        <div class="editor-container">
+          <div class="panel">
+            <h3>🗺️ 地图编辑器</h3>
+            <div class="form-group">
+              <label>地图名称:</label>
+              <input type="text" id="mapName" placeholder="输入地图名称">
+            </div>
+            <div class="form-group">
+              <label>地图描述:</label>
+              <textarea id="mapDescription" placeholder="描述这个地图的特点和挑战..."></textarea>
+            </div>
+            <button id="addPlanetBtn" class="btn">➕ 添加星球</button>
+            <button id="saveMapBtn" class="btn btn-primary">💾 发布地图</button>
+          </div>
+          
+          <div class="editor-canvas-container">
+            <canvas id="editorCanvas" width="800" height="500"></canvas>
+            <div class="editor-controls">
+              <h4>📌 已添加星球</h4>
+              <div id="editorPlanetsList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="maps-tab">
+        <div class="maps-container">
+          <h2>🌌 挑战地图</h2>
+          <div id="customMapsPanel"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="message" class="message hidden"></div>
+  </div>
+  
+  <script src="game.js"></script>
+</body>
+</html>
